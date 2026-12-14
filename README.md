@@ -35,6 +35,40 @@ cp -R tstack/skills/* ~/.claude/skills/   # Claude Code
 cp -R tstack/skills/* ~/.codex/skills/    # Codex
 ```
 
+### Use the skills without copying them (Claude Code)
+
+The `gstack` skill in [`global-skill/gstack`](global-skill/gstack) makes the
+skills in this clone available in one Claude Code session, when you ask for
+them. Install it as a global skill if you want to keep the other skills out of
+`~/.claude/skills` and out of sessions that don't need them.
+
+Run this from the root of the clone:
+
+```bash
+mkdir -p ~/.claude/skills
+ln -s "$PWD/global-skill/gstack" ~/.claude/skills/gstack
+```
+
+Then, in any session:
+
+- `/gstack` makes all the skills available for the rest of the session. Ask for
+  one by name or with the words in the table above.
+- `/gstack file-pr` also starts that skill.
+
+The skills are read from the clone, so `git pull` updates them. They don't
+appear in the `/` menu. If Claude stops recognizing them in a long session, run
+`/gstack` again.
+
+Claude asks for permission to read the clone from other projects. To allow it
+always, add this rule to `permissions.allow` in `~/.claude/settings.json`,
+changing the path if your clone is elsewhere:
+
+```json
+"Read(~/git/gstack/skills/**)"
+```
+
+To uninstall, run `rm ~/.claude/skills/gstack`.
+
 ## Requirements
 
 - An authenticated [GitHub CLI](https://cli.github.com) (`gh`).
